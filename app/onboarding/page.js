@@ -7,7 +7,6 @@ import { toast } from 'react-toastify';
 const Page = () => {
     const router = useRouter();
     const { user } = useUser();
-    console.log(user);
     const createUser = async () => {
         const res = await (await fetch('/api/auth/createuser', {
             method: "POST",

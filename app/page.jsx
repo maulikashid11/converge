@@ -42,9 +42,9 @@ export default function Home() {
         <p className="text-xl md:text-2xl mt-8 text-gray-400">A place for thoughtful writing, honest questions, and real conversations.</p>
         {
           user ?
-            <Link href={'/home'}><Button className={'bg-white text-black  hover:text-white hover:border-gray-400 hover:border mt-8 text-md '}>Start exploring</Button></Link>
+            <Link href={'/home'}><Button className={'bg-white text-black  hover:text-white hover:border-gray-400 hover:border mt-8 text-md duration-200'}>Start exploring</Button></Link>
             :
-            <SignInButton signUpForceRedirectUrl="/onboarding"><Button className={'bg-white text-black  hover:text-white hover:border-gray-400 hover:border mt-8 text-md '}>Start exploring</Button></SignInButton>
+            <SignInButton signUpForceRedirectUrl="/onboarding"><Button className={'bg-white text-black  hover:text-white hover:border-gray-400 hover:border mt-8 text-md duration-200'}>Start exploring</Button></SignInButton>
 
         }
       </div>
@@ -76,7 +76,13 @@ export default function Home() {
       </div>
       <div className="bg-[#121212] py-15 flex flex-col items-center border-b border-gray-500">
         <p className="text-xl font-semibold">Ready to join?</p>
-        <Button className={'bg-white text-black  hover:text-white hover:border-gray-400 hover:border mt-8 text-md '}>Start exploring</Button>
+        {
+          user ?
+            <Link href={'/home'}><Button className={'bg-white text-black  hover:text-white hover:border-gray-400 hover:border mt-8 text-md duration-200'}>Start exploring</Button></Link>
+            :
+            <SignInButton signUpForceRedirectUrl="/onboarding"><Button className={'bg-white text-black  hover:text-white hover:border-gray-400 hover:border mt-8 text-md duration-200'}>Start exploring</Button></SignInButton>
+
+        }
       </div>
       <div className="py-5">
         <p className="text-gray-400 lg:text-md text-sm font-semibold text-center">A calm place for quality knowledge sharing</p>
